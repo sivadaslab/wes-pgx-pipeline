@@ -1,0 +1,53 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+dist/
+build/
+*.egg
+
+# Virtual environments
+venv/
+.venv/
+env/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Pipeline outputs (user-generated)
+output/
+results/
+*.bam
+*.bam.bai
+*.vcf
+*.vcf.gz
+*.vcf.gz.tbi
+*.gdf
+*.log
+pipeline_state.json
+
+# Data files
+*.csv
+*.xlsx
+*.tsv
+!examples/*.csv
+
+# Reference data (too large for repo)
+reference/
+1000G_ref/
+*.fa
+*.fa.fai
+*.dict
+*.bed
+
+# PharmCAT allele definitions (downloaded at runtime)
+pharmcat_alleles/

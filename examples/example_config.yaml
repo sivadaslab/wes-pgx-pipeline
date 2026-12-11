@@ -1,0 +1,34 @@
+# Example configuration for wes-pgx-pipeline
+# Copy this to your working directory and edit the paths
+
+input_mode: "bam+vcf"       # Options: fastq, bam, bam+vcf
+
+# Input directories
+bam_dir: "/path/to/aligned/bams"
+vcf_dir: "/path/to/variant/vcfs"
+# fastq_dir: "/path/to/fastq"  # Only needed for input_mode: fastq
+
+# Reference genome
+ref_fasta: "/path/to/hg38.fa"
+
+# WES capture targets
+wes_bed: "/path/to/KAPA_HyperExome_hg38_primary_targets.bed"
+
+# Output
+work_dir: "/path/to/output"
+threads: 20
+assembly: "GRCh38"
+
+# Tool paths
+aldy_gene_list: "/path/to/pgx_genes.txt"
+beagle_jar: "/path/to/beagle.27Feb25.75f.jar"
+pharmcat_jar: "/path/to/pharmcat-latest-all.jar"
+pgx_bed: "/path/to/pharmcat_regions.bed"
+ref_panel_dir: "/path/to/1000G_ref/"
+stargazer_main: "/path/to/stargazer/__main__.py"
+pharmcat_positions: "/path/to/pharmcat_positions.vcf.bgz"
+
+# Optional: restrict to specific samples
+# sample_overrides:
+#   - "SAMPLE_001"
+#   - "SAMPLE_002"
