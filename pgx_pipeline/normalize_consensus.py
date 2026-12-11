@@ -10,7 +10,7 @@
 ║          harmonized allele names, recomputed concordance)      ║
 ║                                                               ║
 ║  Two normalizations:                                          ║
-║    1. Sample ID: merges SAMP001 + SAMP001_030225_WES_ROCHE_R  ║
+║    1. Sample ID: strips run suffixes (_DDMMYY_KIT_LANE)       ║
 ║    2. Allele names: converts Stargazer S-alleles, PharmCAT    ║
 ║       naming, Aldy compound notation to PharmVar standard     ║
 ╚══════════════════════════════════════════════════════════════╝
@@ -120,17 +120,19 @@ ALDY_COMPOUND_PATTERN = re.compile(
 
 def normalize_sample_id(sid):
     """
-    Normalize sample ID to short form.
-    SAMP001_030225_WES_ROCHE_R → SAMP001
-    SAMP002_260425_WES_ROCHE_R → SAMP002
-    SAMP002_260425_WES_ROCHE → SAMP002
-    NGS-WE260009Merged-SHREEJAA-4754718 → NGS-WE260009Merged-SHREEJAA-4754718 (unchanged)
+    Normalize sample ID to short form by stripping run-level suffixes.
+
+    Many sequencing facilities append date, kit, and lane info after the
+    core sample ID with an underscore separator, e.g.:
+        MBWE0010_030225_WES_ROCHE_R  → MBWE0010
+        LABX001_260425_WES_ROCHE     → LABX001
+        WGS42_120526_ILLUMINA        → WGS42
+
+    IDs that don't match the <prefix>_<digits>_ pattern are returned
+    unchanged (e.g. NGS-WE260009Merged-SHREEJAA-4754718).
     """
-    m = re.match(r'^(MBWE\d+)_', sid)
-    if m:
-        return m.group(1)
-    # Handle MBWE24001 vs MBWE240012 edge case
-    m = re.match(r'^(MBWE\d+)', sid)
+    # Strip everything from the first _DDMMYY_ (6-digit date) onward
+    m = re.match(r'^(.+?)_\d{6}_', sid)
     if m:
         return m.group(1)
     return sid

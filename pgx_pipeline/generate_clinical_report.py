@@ -11,7 +11,7 @@ Each report is a self-contained HTML file designed for printing:
 
 Usage:
     python3 generate_clinical_report.py CONSENSUS_REPORT.csv --output-dir ./reports
-    python3 generate_clinical_report.py CONSENSUS_REPORT.csv --sample MBWE250001
+    python3 generate_clinical_report.py CONSENSUS_REPORT.csv --sample SAMPLE001
     python3 generate_clinical_report.py CONSENSUS_REPORT.csv --bed KAPA_targets.bed
 
 Inputs:
